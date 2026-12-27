@@ -10,6 +10,8 @@ npm install
 cp .env.example .env.local
 npm run dev
 ```
+On Windows, clone outside OneDrive (for example `C:\dev`) to avoid file-lock errors.
+
 Open http://localhost:3000. Check `/api/health` to confirm the database connection.
 
 ## Where things are
