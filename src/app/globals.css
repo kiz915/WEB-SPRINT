@@ -1,49 +1,42 @@
 @import "tailwindcss";
 
-/* SkillSwap poster system: yellow = you teach, blue = you learn, ink = everything else. */
+/* SkillSwap: quiet greens and blues. Sage = you teach, mist = you learn. */
 @theme {
-  --color-brand: #2436f5;
-  --color-brand-dark: #1626c4;
-  --color-brand-soft: #e6e9ff;
-  --color-brand-muted: #bcc4ff;
-  --color-accent: #ffc91f;
-  --color-accent-soft: #fff1ba;
-  --color-teach: #11131a;
-  --color-teach-soft: #fff1ba;
-  --color-teach-muted: #ffc91f;
-  --color-learn: #2436f5;
-  --color-learn-soft: #e6e9ff;
-  --color-learn-muted: #bcc4ff;
+  --color-brand: #35524d;
+  --color-brand-dark: #263d39;
+  --color-brand-soft: #e4ebe8;
+  --color-brand-muted: #b7c7c2;
+  --color-accent: #cddacf;
+  --color-accent-soft: #e6ede6;
+  --color-mist: #cad6df;
+  --color-teach: #35523f;
+  --color-teach-soft: #e6ede6;
+  --color-teach-muted: #b9cbbd;
+  --color-learn: #3b5468;
+  --color-learn-soft: #e4ebf0;
+  --color-learn-muted: #b4c4d0;
 
-  --color-slate-50: #ffffff;
-  --color-slate-100: #f1f2f5;
-  --color-slate-200: #dcdfe6;
-  --color-slate-300: #b9beca;
-  --color-slate-400: #868c9b;
-  --color-slate-500: #636979;
-  --color-slate-600: #4a4f5e;
-  --color-slate-700: #333745;
-  --color-slate-800: #20232e;
-  --color-slate-900: #11131a;
+  --color-slate-50: #f3f5f4;
+  --color-slate-100: #e9edeb;
+  --color-slate-200: #dae0dd;
+  --color-slate-300: #bcc6c2;
+  --color-slate-400: #8b9893;
+  --color-slate-500: #5f6d68;
+  --color-slate-600: #4b5854;
+  --color-slate-700: #37423f;
+  --color-slate-800: #28322f;
+  --color-slate-900: #1c2523;
 
-  --radius-md: 2px;
-  --radius-lg: 3px;
-  --radius-xl: 4px;
-  --radius-2xl: 4px;
-  --radius-3xl: 4px;
-
-  --animate-word: word 520ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
-
-  @keyframes word {
-    from {
-      transform: translateY(105%);
-    }
-  }
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 18px;
+  --radius-3xl: 24px;
 }
 
 @theme inline {
-  --font-display: var(--font-archivo), sans-serif;
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-instrument), sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -60,7 +53,6 @@
   h1,
   h2 {
     @apply font-display;
-    font-stretch: 112%;
   }
 
   :focus-visible {
@@ -70,7 +62,7 @@
 
 @layer components {
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-outline {
@@ -78,7 +70,7 @@
   }
 
   .btn-success {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-danger {
@@ -102,6 +94,265 @@
   }
 }
 
+
+/* Motion. Everything is visible without it; scroll effects are added only where supported. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes open-panel {
+  from {
+    clip-path: inset(12% 14% 0 14% round 40px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+}
+@keyframes read-in {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+.rise {
+  animation: rise 600ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.stagger > * {
+  animation: rise 500ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.stagger > :nth-child(2) {
+  animation-delay: 70ms;
+}
+.stagger > :nth-child(3) {
+  animation-delay: 140ms;
+}
+.stagger > :nth-child(n + 4) {
+  animation-delay: 210ms;
+}
+.grow {
+  transform-origin: left;
+  animation: grow 900ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+/* Swap story: a plain stack by default. */
+.story-pin {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 4rem;
+}
+.story-line {
+  display: none;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .grow-scroll {
+      transform-origin: left;
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+    .open-panel {
+      animation: open-panel linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .read-in {
+      color: transparent;
+      background: linear-gradient(90deg, var(--color-slate-900) 50%, var(--color-slate-300) 50%) 0 0 / 200% 100%;
+      background-clip: text;
+      animation: read-in linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 50%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1000px) {
+    .story {
+      height: 420vh;
+      view-timeline: --story block;
+    }
+    .story-pin {
+      position: sticky;
+      top: 0;
+      display: block;
+      height: 100vh;
+      padding: 0;
+      overflow: clip;
+    }
+    .story-pin > * {
+      animation-timeline: --story;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-range: contain 0% contain 100%;
+    }
+    .story-hero {
+      position: absolute;
+      inset: 17vh 0 auto;
+      animation-name: story-hero;
+    }
+    .story-card {
+      position: absolute;
+      top: 40vh;
+      width: 25vw;
+      height: 44vh;
+      will-change: transform;
+    }
+    .story-card-a {
+      left: 24vw;
+      animation-name: story-a;
+      z-index: 2;
+    }
+    .story-card-b {
+      left: 51vw;
+      animation-name: story-b;
+    }
+    .story-line {
+      position: absolute;
+      inset: 17vh 0 auto;
+      display: block;
+      text-align: center;
+    }
+    .story-line-1 {
+      animation-name: story-line-1;
+    }
+    .story-line-2 {
+      animation-name: story-line-2;
+    }
+    .story-line-3 {
+      animation-name: story-line-3;
+    }
+    .story-who {
+      position: absolute;
+      top: 87vh;
+      width: 25vw;
+      animation-name: story-who;
+    }
+    .story-who-a {
+      left: 24vw;
+    }
+    .story-who-b {
+      left: 51vw;
+    }
+  }
+}
+
+@keyframes story-hero {
+  0% {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+  18% {
+    opacity: 0;
+    transform: translateY(-9vh);
+    visibility: hidden;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes story-a {
+  0% {
+    transform: translate(-13vw, 27vh) rotate(-7deg);
+  }
+  24%,
+  46% {
+    transform: none;
+  }
+  60% {
+    transform: translate(13.5vw, -2vh) rotate(3deg) scale(1.05);
+  }
+  74%,
+  100% {
+    transform: translate(27vw, 0);
+  }
+}
+@keyframes story-b {
+  0% {
+    transform: translate(13vw, 27vh) rotate(7deg);
+  }
+  24%,
+  46% {
+    transform: none;
+  }
+  60% {
+    transform: translate(-13.5vw, 2vh) rotate(-3deg) scale(0.95);
+  }
+  74%,
+  100% {
+    transform: translate(-27vw, 0);
+  }
+}
+@keyframes story-line-1 {
+  0%,
+  18% {
+    opacity: 0;
+    transform: translateY(5vh);
+  }
+  26%,
+  42% {
+    opacity: 1;
+    transform: none;
+  }
+  49%,
+  100% {
+    opacity: 0;
+    transform: translateY(-5vh);
+  }
+}
+@keyframes story-line-2 {
+  0%,
+  47% {
+    opacity: 0;
+    transform: translateY(5vh);
+  }
+  54%,
+  66% {
+    opacity: 1;
+    transform: none;
+  }
+  73%,
+  100% {
+    opacity: 0;
+    transform: translateY(-5vh);
+  }
+}
+@keyframes story-line-3 {
+  0%,
+  72% {
+    opacity: 0;
+    transform: translateY(5vh);
+  }
+  80%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes story-who {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  26%,
+  100% {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -111,6 +362,7 @@
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
 }

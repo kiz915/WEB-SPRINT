@@ -168,7 +168,7 @@ export function MatchesView() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-6xl font-extrabold tracking-tighter text-slate-900">Matches</h1>
+          <h1 className="text-5xl font-medium tracking-tight text-slate-900">Matches</h1>
           <p className="mt-1 text-sm text-slate-600">
             Scored by how well your skills fit together. Two-way matches come first.
           </p>
@@ -248,26 +248,26 @@ export function MatchesView() {
           </button>
         </div>
       ) : (
-        <ul className="border-t-2 border-slate-900">
+        <ul className="stagger grid gap-5 xl:grid-cols-2">
           {filtered.map((match) => (
             <li
               key={match.user_id}
-              className="grid gap-8 border-b border-slate-300 py-8 sm:grid-cols-[11rem_1fr_auto] sm:items-center"
+              className="card flex flex-col gap-6 rounded-3xl p-7 transition-transform duration-300 hover:-translate-y-1"
             >
               <div
-                className={`flex items-baseline gap-2 px-5 py-4 sm:block sm:py-7 ${
+                className={`flex items-baseline gap-2 justify-between rounded-2xl px-6 py-5 ${
                   match.is_mutual ? "bg-accent" : "bg-slate-100"
                 }`}
               >
-                <span className="font-display text-6xl font-extrabold tabular-nums tracking-tighter">
+                <span className="font-display text-6xl font-medium tabular-nums tracking-tight">
                   {match.score}%
                 </span>
                 <span className="block text-sm font-semibold">
                   {match.is_mutual ? "two-way" : "one-way"}
                 </span>
               </div>
-              <div className="min-w-0">
-                <h2 className="break-words text-3xl font-bold tracking-tight">{match.full_name}</h2>
+              <div className="min-w-0 flex-1">
+                <h2 className="break-words text-3xl font-medium tracking-tight">{match.full_name}</h2>
                 <p className="text-sm text-slate-600">
                   {[
                     match.department,
@@ -301,7 +301,7 @@ export function MatchesView() {
                   )}
                 </dl>
               </div>
-              <button type="button" onClick={() => openRequest(match)} className="btn">
+              <button type="button" onClick={() => openRequest(match)} className="btn self-start px-6 py-3">
                 Request swap
               </button>
             </li>

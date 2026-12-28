@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
-  axes: ["wdth"],
   display: "swap",
 });
 
@@ -21,12 +20,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#11131a",
+  themeColor: "#f3f5f4",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} antialiased`}>
+    <html lang="en" className={`${instrument.variable} antialiased`}>
       <body className="min-h-screen">{children}</body>
     </html>
   );

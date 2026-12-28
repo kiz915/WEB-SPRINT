@@ -171,7 +171,7 @@ export function ProfileEditor() {
     return (
       <div role="alert" className="card mx-auto my-6 max-w-lg border-red-300 bg-red-50 p-6 text-center">
         <IconAlertCircle className="mx-auto h-8 w-8 text-red-700" />
-        <h1 className="mt-3 text-lg font-bold text-slate-900">Couldn&apos;t load your profile</h1>
+        <h1 className="mt-3 text-xl font-medium text-slate-900">Couldn&apos;t load your profile</h1>
         <p className="mt-1 text-sm text-red-900">{loadError}</p>
         <button type="button" onClick={loadData} className="btn mt-5">
           Try again
@@ -184,7 +184,7 @@ export function ProfileEditor() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-6xl font-extrabold tracking-tighter text-slate-900">My Profile</h1>
+          <h1 className="text-5xl font-medium tracking-tight text-slate-900">My Profile</h1>
           <p className="mt-1 text-sm text-slate-600">
             Choose the skills you teach and want to learn so classmates can match with you.
           </p>
@@ -195,10 +195,10 @@ export function ProfileEditor() {
         </Link>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="stagger grid items-start gap-6 xl:grid-cols-[22rem_1fr]">
         {/* Basic details */}
-        <section className="card space-y-4">
-          <h2 className="text-lg font-bold text-slate-900">Student details</h2>
+        <section className="card space-y-4 rounded-3xl p-7 xl:sticky xl:top-10">
+          <h2 className="text-xl font-medium text-slate-900">Student details</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
               <label htmlFor="profile-name" className="block text-sm font-semibold text-slate-800">
@@ -264,10 +264,10 @@ export function ProfileEditor() {
         </section>
 
         {/* Skill pickers */}
-        <section className="card space-y-5">
+        <section className="card space-y-5 rounded-3xl p-7">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-lg font-bold text-slate-900">Your skills</h2>
+              <h2 className="text-xl font-medium text-slate-900">Your skills</h2>
               <p className="text-sm text-slate-600">
                 A skill can only be in one list—either <strong>Teach</strong> or{" "}
                 <strong>Learn</strong>.

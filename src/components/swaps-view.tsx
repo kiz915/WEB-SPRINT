@@ -224,7 +224,7 @@ export function SwapsView() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-6xl font-extrabold tracking-tighter text-slate-900">Swaps</h1>
+          <h1 className="text-5xl font-medium tracking-tight text-slate-900">Swaps</h1>
           <p className="mt-1 text-sm text-slate-600">
             Manage incoming and outgoing requests. Contact details unlock once accepted.
           </p>
@@ -312,14 +312,14 @@ export function SwapsView() {
           </Link>
         </div>
       ) : (
-        <ul className="space-y-4">
+        <ul className="stagger grid items-start gap-5 xl:grid-cols-2">
           {visible.map((swap) => {
             const isBusy = busyId === swap.id;
             return (
-              <li key={swap.id} className="card space-y-4">
+              <li key={swap.id} className="card space-y-5 rounded-3xl p-7">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h2 className="break-words text-lg font-bold text-slate-900">
+                    <h2 className="break-words text-2xl font-medium tracking-tight text-slate-900">
                       {swap.other.full_name}
                     </h2>
                     <p className="text-sm text-slate-600">

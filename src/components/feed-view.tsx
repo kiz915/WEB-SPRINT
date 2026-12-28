@@ -113,9 +113,9 @@ export function FeedView() {
     );
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[22rem_1fr] lg:items-start">
-      <div className="lg:sticky lg:top-28">
-        <h1 className="text-6xl font-extrabold tracking-tighter">Feed</h1>
+    <div className="grid gap-10 lg:grid-cols-[1fr_24rem] lg:items-start">
+      <div className="rounded-3xl bg-white p-7 lg:sticky lg:top-10 lg:order-2">
+        <h1 className="text-5xl font-medium tracking-tight">Feed</h1>
         <form onSubmit={submit} className="mt-6 space-y-4">
           <fieldset className="flex flex-wrap gap-2">
             <legend className="sr-only">Post type</legend>
@@ -188,13 +188,13 @@ export function FeedView() {
           </div>
         ) : posts.length === 0 ? (
           <div className="rounded-3xl bg-accent-soft p-8 sm:p-12">
-            <h2 className="text-3xl font-bold tracking-tight">Nobody has posted yet</h2>
+            <h2 className="text-3xl font-medium tracking-tight">Nobody has posted yet</h2>
             <p className="mt-2 text-slate-600">Offer a skill or ask for one, and start things off.</p>
           </div>
         ) : (
-          <ul className="space-y-4">
+          <ul className="stagger space-y-5">
             {posts.map((post) => (
-              <li key={post.id} className="card sm:p-6">
+              <li key={post.id} className="card rounded-3xl sm:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <p className="min-w-0 text-slate-600">
                     <span className="break-words font-bold text-slate-900">{post.author.full_name}</span>{" "}

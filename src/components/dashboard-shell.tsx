@@ -27,56 +27,35 @@ export function DashboardShell({
     href === "/dashboard" ? pathname === href : pathname.startsWith(href);
 
   return (
-    <div className="min-h-screen pb-24 md:pb-0">
-      <header className="sticky top-0 z-30 bg-slate-900 text-white">
-        <div className="mx-auto flex h-16 max-w-[90rem] items-center gap-10 px-4 sm:px-8 lg:px-14">
-          <Link href="/dashboard" className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight">
-            <BrandMark className="h-6 w-6" />
-            {siteName}
-          </Link>
-          <nav aria-label="Main" className="hidden flex-1 gap-1 md:flex">
-            {NAV_ITEMS.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={isActive(href) ? "page" : undefined}
-                className={`px-4 py-2 text-base font-semibold transition-colors ${
-                  isActive(href) ? "bg-accent text-slate-900" : "text-slate-300 hover:text-white"
-                }`}
-              >
-                {label}
-              </Link>
-            ))}
-          </nav>
-          <div className="ml-auto flex min-w-0 items-center gap-3">
-            <span className="hidden max-w-40 truncate text-sm font-semibold lg:block">{userName}</span>
-            <SignOutButton />
-          </div>
+    <div className="min-h-screen lg:grid lg:grid-cols-[16rem_1fr]">
+      <aside className="flex flex-wrap items-center gap-4 border-b border-slate-200 p-4 lg:sticky lg:top-0 lg:h-screen lg:flex-col lg:flex-nowrap lg:items-stretch lg:border-b-0 lg:border-r lg:p-6">
+        <Link href="/dashboard" className="inline-flex items-center gap-2.5 text-xl font-semibold tracking-tight lg:px-3 lg:py-2">
+          <BrandMark className="h-6 w-6 text-brand" />
+          {siteName}
+        </Link>
+        <nav aria-label="Main" className="order-last flex w-full gap-1 overflow-x-auto lg:order-none lg:mt-6 lg:flex-1 lg:flex-col">
+          {NAV_ITEMS.map(({ href, label, icon: Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={isActive(href) ? "page" : undefined}
+              className={`flex items-center gap-3 rounded-xl px-3 py-3 font-medium transition-colors duration-300 ${
+                isActive(href) ? "bg-white text-slate-900" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              }`}
+            >
+              <Icon className="h-5 w-5 shrink-0" />
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <div className="ml-auto flex items-center gap-3 lg:ml-0 lg:flex-col lg:items-stretch">
+          <p className="hidden truncate px-3 font-medium lg:block">{userName}</p>
+          <SignOutButton fullWidth />
         </div>
-      </header>
-
-      <main className="mx-auto w-full max-w-[90rem] px-4 py-8 sm:px-8 sm:py-12 lg:px-14">{children}</main>
-
-      <nav
-        aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
-      >
-        {NAV_ITEMS.map(({ href, label, icon: Icon }) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={isActive(href) ? "page" : undefined}
-            className={`flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold ${
-              isActive(href) ? "text-brand" : "text-slate-500"
-            }`}
-          >
-            <span className={`rounded-full px-4 py-1 ${isActive(href) ? "bg-brand-soft" : ""}`}>
-              <Icon className="h-5 w-5" />
-            </span>
-            {label}
-          </Link>
-        ))}
-      </nav>
+      </aside>
+      <main key={pathname} className="rise mx-auto w-full min-w-0 max-w-[84rem] px-4 py-8 lg:px-12 lg:py-12">
+        {children}
+      </main>
     </div>
   );
 }

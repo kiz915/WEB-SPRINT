@@ -22,13 +22,13 @@ export function Navbar({ siteName }: { siteName: string }) {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 bg-slate-50">
+    <header className="sticky top-0 z-40 bg-slate-50/90 backdrop-blur-sm">
       <div className="section-container flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex shrink-0 items-center gap-2 font-display font-bold tracking-tight text-slate-900"
+          className="inline-flex shrink-0 items-center gap-2 font-semibold tracking-tight text-slate-900"
         >
-          <BrandMark className="h-6 w-6" />
+          <BrandMark className="h-6 w-6 text-brand" />
           <span className="text-xl">{siteName}</span>
         </Link>
 
