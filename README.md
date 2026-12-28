@@ -65,12 +65,15 @@ npm run dev
 Open http://localhost:3000. `/api/health` confirms the database connection.
 
 ## Way of working
-| Role | Owns | Prompt |
-|---|---|---|
-| Backend | `src/app/api`, `src/lib`, `src/proxy.ts` | [prompt-backend.md](docs/prompt-backend.md) |
-| Database + integration | `supabase`, merging, live testing | [prompt-database.md](docs/prompt-database.md) |
-| Frontend | other files in `src/app`, `src/components` | [prompt-frontend.md](docs/prompt-frontend.md) |
+Everyone uses [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md) and sets their role on its first line.
 
+| Role | Owns |
+|---|---|
+| Backend | `src/app/api`, `src/lib`, `src/proxy.ts` |
+| Database + integration | `supabase`, merging, live testing |
+| Frontend | other files in `src/app`, `src/components` |
+
+- **Real data only:** no hardcoded users, matches or numbers, no mock files, and no buttons that do nothing.
 - Use your own branch, push small changes every 15 minutes and open a pull request.
 - Only the integration engineer merges into `main` or changes tables.
 - `docs/CONTRACT.md` is the single source of truth. Ask the team before changing it.
@@ -81,7 +84,7 @@ Open http://localhost:3000. `/api/health` confirms the database connection.
 | Time | Backend | Database + integration | Frontend |
 |---|---|---|---|
 | 2:10-2:20 | Push shared types | Tables and rules | Landing page, signup |
-| 2:20-2:35 | Profile, skills, matches API | Tables live 2:25, demo data 2:30 | Profile and matches screens |
+| 2:20-2:35 | Profile, skills, matches API | Tables live 2:25, skill list 2:30 | Profile and matches screens |
 | 2:35-2:50 | Swaps API | Merge, **core flow live** | Swaps screen, real API |
 | 2:50-3:05 | Stats, endorsements API | Merge and test | Dashboard, endorsements |
 | 3:05-3:15 | Fix bugs | Final merges | Fix bugs, check mobile |
@@ -89,7 +92,7 @@ Open http://localhost:3000. `/api/health` confirms the database connection.
 
 If the core flow isn't live by 2:50, drop endorsements and all three fix the core.
 
-## Demo (60 seconds)
+## Live walkthrough (60 seconds, real accounts)
 1. Student A signs up, teaches Guitar and wants React.
 2. Student B, already signed in on another device, teaches React and wants Guitar.
 3. A sees the **two-way match** and sends a request.
