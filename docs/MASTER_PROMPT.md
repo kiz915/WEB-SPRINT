@@ -106,7 +106,7 @@ Design: friendly, high contrast, readable on a projector and on a phone. Reuse `
 Deadlines: core flow live 2:50, no new features after 3:05, last planned merge 3:15, finish 3:30. If the core flow is not
 live by 2:50, drop endorsements and all three fix the core.
 
-## Acceptance test: must pass on https://web-sprint-sigma.vercel.app
+## Acceptance test: must pass on https://skillswap-skcet.vercel.app
 Use two real accounts on two devices.
 1. A signs up, teaches Guitar and wants React. B signs up, teaches React and wants Guitar.
 2. A sees B as a two-way match and sends a request.

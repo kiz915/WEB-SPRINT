@@ -5,6 +5,8 @@
 SkillSwap is a campus network where students exchange skills instead of paying for courses.
 Domains: **Social Networking + Skill Development**.
 
+Live site: https://skillswap-skcet.vercel.app
+
 > Status: planned features are listed below. Built in 90 minutes for WebSprint 90.
 
 ## The problem
