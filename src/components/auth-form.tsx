@@ -11,6 +11,22 @@ import {
   IconSpinner,
 } from "./icons";
 
+function friendlyError(error: { code?: string; message: string }) {
+  switch (error.code) {
+    case "invalid_credentials":
+      return "Wrong email or password.";
+    case "email_not_confirmed":
+      return "Please open the confirmation link in your email first, then log in.";
+    case "user_already_exists":
+    case "email_exists":
+      return "This email already has an account. Log in instead.";
+    case "over_email_send_rate_limit":
+      return "Too many sign-ups right now. Please try again in a few minutes.";
+    default:
+      return error.message;
+  }
+}
+
 type Feedback = { type: "error" | "success"; text: string } | null;
 
 export function AuthForm({ initialMode }: { initialMode: "login" | "signup" }) {
@@ -54,7 +70,10 @@ export function AuthForm({ initialMode }: { initialMode: "login" | "signup" }) {
       }
 
       if (error) {
-        setFeedback({ type: "error", text: error.message });
+        setFeedback({ type: "error", text: friendlyError(error) });
+      } else if (signup && data.user?.identities?.length === 0) {
+        // Supabase returns no identities when the email is already registered.
+        setFeedback({ type: "error", text: "This email already has an account. Log in instead." });
       } else {
         setFeedback({
           type: "success",
