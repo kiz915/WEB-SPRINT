@@ -105,3 +105,16 @@ The endorsed skill is the one the other person taught, or the one they learned i
 | `/dashboard` | L2 | Numbers from `Stats`, top skills chart |
 
 Every screen needs loading, empty and error states.
+
+## Added in v2
+
+| Method | Path | Body | Returns |
+| --- | --- | --- | --- |
+| GET | `/api/posts` | | latest 50 `Post[]` |
+| POST | `/api/posts` | `{ kind: teach\|learn\|update, body, skill_id \| null }` (skill required for teach and learn) | 201 `Post` |
+| DELETE | `/api/posts/:id` | | `{ ok }` (own posts only) |
+| PUT / DELETE | `/api/posts/:id/like` | | `{ ok }` |
+| POST | `/api/campus-leads` | `{ college, contact_name, email, students \| null }` | 201 `{ ok }` (public, write only) |
+
+`GET /api/matches` also returns `score` (0-100, formula in `src/lib/match-score.ts`).
+`GET /api/stats` also returns `skill_demand` (`{ name, wanted, taught }[]`).

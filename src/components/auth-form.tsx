@@ -49,7 +49,7 @@ function getStrengthMeta(score: number) {
   if (score <= 1) return { label: "Weak", color: "bg-red-600", text: "text-red-800", bars: 1 };
   if (score === 2) return { label: "Fair", color: "bg-amber-500", text: "text-amber-800", bars: 2 };
   if (score <= 4) return { label: "Good", color: "bg-brand", text: "text-brand", bars: 3 };
-  return { label: "Strong", color: "bg-emerald-600", text: "text-emerald-800", bars: 4 };
+  return { label: "Strong", color: "bg-teach", text: "text-teach", bars: 4 };
 }
 
 export function AuthForm({ initialMode }: { initialMode: "login" | "signup" }) {
@@ -270,13 +270,13 @@ export function AuthForm({ initialMode }: { initialMode: "login" | "signup" }) {
                   <li
                     key={rule.id}
                     className={`flex items-center gap-2 font-medium ${
-                      rule.met ? "text-emerald-800" : "text-slate-600"
+                      rule.met ? "text-teach" : "text-slate-600"
                     }`}
                   >
                     <span
                       aria-hidden="true"
                       className={`inline-block h-2 w-2 shrink-0 rounded-full ${
-                        rule.met ? "bg-emerald-600" : "bg-slate-300"
+                        rule.met ? "bg-teach" : "bg-slate-300"
                       }`}
                     />
                     <span>{rule.label}</span>
@@ -318,7 +318,7 @@ export function AuthForm({ initialMode }: { initialMode: "login" | "signup" }) {
               </button>
             </div>
             {passwordsMatch && (
-              <p className="text-xs font-semibold text-emerald-800">Passwords match.</p>
+              <p className="text-xs font-semibold text-teach">Passwords match.</p>
             )}
             {passwordsMismatch && (
               <p className="text-xs font-semibold text-red-800">Passwords do not match.</p>
@@ -332,7 +332,7 @@ export function AuthForm({ initialMode }: { initialMode: "login" | "signup" }) {
             className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm font-medium ${
               feedback.type === "error"
                 ? "border-red-300 bg-red-50 text-red-900"
-                : "border-emerald-300 bg-emerald-50 text-emerald-900"
+                : "border-teach-muted bg-teach-soft text-teach"
             }`}
           >
             {feedback.type === "error" ? (

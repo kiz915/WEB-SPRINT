@@ -240,7 +240,7 @@ export function SwapsView() {
           className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-semibold ${
             notice.type === "error"
               ? "border-red-300 bg-red-50 text-red-900"
-              : "border-emerald-300 bg-emerald-50 text-emerald-900"
+              : "border-teach-muted bg-teach-soft text-teach"
           }`}
         >
           <span className="inline-flex items-start gap-2">
@@ -334,7 +334,7 @@ export function SwapsView() {
                 <div className="flex flex-wrap gap-4">
                   {swap.i_teach && (
                     <div className="space-y-1">
-                      <p className="text-xs font-bold uppercase tracking-wider text-emerald-900">
+                      <p className="text-xs font-bold uppercase tracking-wider text-teach">
                         You teach
                       </p>
                       <SkillChip name={swap.i_teach.name} variant="teach" />
@@ -342,7 +342,7 @@ export function SwapsView() {
                   )}
                   {swap.i_learn && (
                     <div className="space-y-1">
-                      <p className="text-xs font-bold uppercase tracking-wider text-amber-900">
+                      <p className="text-xs font-bold uppercase tracking-wider text-learn">
                         You learn
                       </p>
                       <SkillChip name={swap.i_learn.name} variant="learn" />
@@ -358,9 +358,9 @@ export function SwapsView() {
 
                 {/* Unlocked contact detail (only after accepted/completed) */}
                 {swap.other_contact ? (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-teach-muted bg-teach-soft px-4 py-3">
                     <div className="min-w-0">
-                      <p className="text-xs font-bold uppercase tracking-wider text-emerald-900">
+                      <p className="text-xs font-bold uppercase tracking-wider text-teach">
                         {swap.other.full_name}&apos;s contact
                       </p>
                       <p className="mt-0.5 break-all text-base font-bold text-slate-900">
@@ -401,7 +401,7 @@ export function SwapsView() {
                         type="button"
                         disabled={isBusy}
                         onClick={() => handleStatusAction(swap, "declined")}
-                        className="btn-danger"
+                        className="btn-outline"
                       >
                         {isBusy && <IconSpinner className="h-4 w-4" />}
                         Decline
@@ -437,7 +437,7 @@ export function SwapsView() {
                   )}
 
                   {swap.status === "completed" && swap.endorsed_by_me && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-900">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-teach-muted bg-teach-soft px-3 py-1 text-xs font-bold text-teach">
                       <IconCheckCircle className="h-3.5 w-3.5" />
                       Endorsed
                     </span>

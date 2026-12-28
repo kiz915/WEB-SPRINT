@@ -288,10 +288,10 @@ export function ProfileEditor() {
 
           {/* Selection summary */}
           <div className="flex flex-wrap gap-3 text-xs font-semibold">
-            <span className="rounded-md border border-emerald-300 bg-teach-soft px-3 py-1 text-emerald-900">
+            <span className="rounded-md border border-teach-muted bg-teach-soft px-3 py-1 text-teach">
               Teaching: {teachIds.length}
             </span>
-            <span className="rounded-md border border-amber-300 bg-learn-soft px-3 py-1 text-amber-900">
+            <span className="rounded-md border border-learn-muted bg-learn-soft px-3 py-1 text-learn">
               Learning: {learnIds.length}
             </span>
           </div>
@@ -307,8 +307,8 @@ export function ProfileEditor() {
           ) : (
             <div className="grid gap-6 lg:grid-cols-2">
               {/* Teach column */}
-              <div className="space-y-4 rounded-xl border border-emerald-200 bg-emerald-50/40 p-4">
-                <h3 className="text-base font-bold text-emerald-900">Skills I teach</h3>
+              <div className="space-y-4 rounded-xl border border-teach-muted bg-teach-soft/40 p-4">
+                <h3 className="text-base font-bold text-teach">Skills I teach</h3>
                 {groupedSkills.map(([category, list]) => (
                   <div key={`teach-${category}`} className="space-y-2">
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
@@ -328,8 +328,8 @@ export function ProfileEditor() {
                             title={blocked ? "Already in your Learn list" : undefined}
                             className={`cursor-pointer rounded-xl border px-3 py-1.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
                               active
-                                ? "border-emerald-700 bg-emerald-700 text-white"
-                                : "border-slate-300 bg-white text-slate-800 hover:border-emerald-600"
+                                ? "border-teach bg-teach text-white"
+                                : "border-slate-300 bg-white text-slate-800 hover:border-teach"
                             }`}
                           >
                             {skill.name}
@@ -343,8 +343,8 @@ export function ProfileEditor() {
               </div>
 
               {/* Learn column */}
-              <div className="space-y-4 rounded-xl border border-amber-200 bg-amber-50/40 p-4">
-                <h3 className="text-base font-bold text-amber-900">Skills I want to learn</h3>
+              <div className="space-y-4 rounded-xl border border-learn-muted bg-learn-soft/40 p-4">
+                <h3 className="text-base font-bold text-learn">Skills I want to learn</h3>
                 {groupedSkills.map(([category, list]) => (
                   <div key={`learn-${category}`} className="space-y-2">
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
@@ -364,8 +364,8 @@ export function ProfileEditor() {
                             title={blocked ? "Already in your Teach list" : undefined}
                             className={`cursor-pointer rounded-xl border px-3 py-1.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
                               active
-                                ? "border-amber-700 bg-amber-700 text-white"
-                                : "border-slate-300 bg-white text-slate-800 hover:border-amber-600"
+                                ? "border-learn bg-learn text-white"
+                                : "border-slate-300 bg-white text-slate-800 hover:border-learn"
                             }`}
                           >
                             {skill.name}
@@ -394,13 +394,13 @@ export function ProfileEditor() {
         {saved && (
           <div
             role="status"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-teach-muted bg-teach-soft px-4 py-3 text-sm font-semibold text-teach"
           >
             <span className="inline-flex items-center gap-2">
               <IconCheckCircle className="h-4 w-4 shrink-0" />
               Profile saved!
             </span>
-            <Link href="/dashboard/matches" className="underline underline-offset-4 hover:text-emerald-950">
+            <Link href="/dashboard/matches" className="underline underline-offset-4 hover:text-teach">
               See your matches now
             </Link>
           </div>
