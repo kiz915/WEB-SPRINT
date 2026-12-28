@@ -1,6 +1,6 @@
-// Change these once the idea is chosen; every page uses them.
 export const site = {
-  name: "WebSprint",
-  tagline: "One clear headline about the problem you solve",
-  description: "One sentence explaining who this helps and how it combines both domains.",
+  name: "SkillSwap",
+  tagline: "Teach what you know. Learn what you don't.",
+  description:
+    "A campus network where students exchange skills directly—no paid courses, just peer-to-peer learning.",
 };
