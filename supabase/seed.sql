@@ -1,8 +1,33 @@
--- Neutral demo rows with no owner. Replace them with realistic data for your idea.
-insert into public.items (title, description, category, status) values
-  ('Sample item 1', 'Replace with realistic demo data', 'Category A', 'open'),
-  ('Sample item 2', 'Replace with realistic demo data', 'Category A', 'in_progress'),
-  ('Sample item 3', 'Replace with realistic demo data', 'Category A', 'done'),
-  ('Sample item 4', 'Replace with realistic demo data', 'Category B', 'open'),
-  ('Sample item 5', 'Replace with realistic demo data', 'Category B', 'done'),
-  ('Sample item 6', 'Replace with realistic demo data', 'Category C', 'open');
+-- SkillSwap starter skills catalog (no fake students).
+insert into public.skills (name, category) values
+  -- Programming
+  ('Python', 'Programming'),
+  ('JavaScript', 'Programming'),
+  ('React', 'Programming'),
+  ('SQL', 'Programming'),
+  ('Java', 'Programming'),
+  -- Design
+  ('Figma', 'Design'),
+  ('UI/UX Design', 'Design'),
+  ('Canva', 'Design'),
+  ('Video Editing', 'Design'),
+  ('Graphic Design', 'Design'),
+  -- Music
+  ('Guitar', 'Music'),
+  ('Piano', 'Music'),
+  ('Vocals', 'Music'),
+  ('Music Production', 'Music'),
+  ('Drums', 'Music'),
+  -- Languages
+  ('English', 'Languages'),
+  ('Tamil', 'Languages'),
+  ('Hindi', 'Languages'),
+  ('Japanese', 'Languages'),
+  ('French', 'Languages'),
+  -- Communication
+  ('Public Speaking', 'Communication'),
+  ('Resume Writing', 'Communication'),
+  ('Interview Prep', 'Communication'),
+  ('Storytelling', 'Communication'),
+  ('Debate', 'Communication')
+on conflict (name) do nothing;
