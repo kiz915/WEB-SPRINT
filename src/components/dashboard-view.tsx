@@ -6,9 +6,6 @@ import { getErrorMessage, getStats, type Stats } from "./api-client";
 import {
   IconAlertCircle,
   IconArrowRight,
-  IconCheckCircle,
-  IconLayers,
-  IconUsers,
 } from "./icons";
 
 export function DashboardView() {
@@ -79,91 +76,106 @@ export function DashboardView() {
     );
   }
 
-  const maxSkillCount = Math.max(1, ...stats.top_skills.map((s) => s.count));
-
-  const cards = [
-    { label: "Members", value: stats.members, href: "/dashboard/matches", icon: IconUsers },
-    { label: "Skills offered", value: stats.skills_offered, href: "/dashboard/profile", icon: IconLayers },
-    { label: "My matches", value: stats.my_matches, href: "/dashboard/matches", icon: IconUsers },
-    { label: "Active swaps", value: stats.my_active_swaps, href: "/dashboard/swaps", icon: IconLayers },
-    { label: "Completed swaps", value: stats.my_completed_swaps, href: "/dashboard/swaps", icon: IconCheckCircle },
-    { label: "My endorsements", value: stats.my_endorsements, href: "/dashboard/swaps", icon: IconCheckCircle },
+  const mine = [
+    { label: "Active swaps", value: stats.my_active_swaps },
+    { label: "Completed swaps", value: stats.my_completed_swaps },
+    { label: "Endorsements", value: stats.my_endorsements },
   ];
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">Dashboard</h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Live numbers from SkillSwap calculated directly from the database.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Link href="/dashboard/matches" className="btn">
-            Find matches
-            <IconArrowRight className="h-4 w-4" />
-          </Link>
-          <Link href="/dashboard/profile" className="btn-outline">
-            Edit profile
-          </Link>
-        </div>
-      </div>
-
-      {/* Stats grid */}
-      <dl className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-        {cards.map(({ label, value, href, icon: Icon }) => (
-          <Link
-            key={label}
-            href={href}
-            className="card flex flex-col justify-between transition-colors hover:border-brand"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <dt className="text-xs font-bold uppercase tracking-wider text-slate-600">{label}</dt>
-              <Icon className="h-4 w-4 shrink-0 text-brand" />
-            </div>
-            <dd className="mt-3 text-4xl font-bold tabular-nums text-slate-900">{value}</dd>
-          </Link>
-        ))}
-      </dl>
-
-      {/* Top taught skills */}
-      <section className="card space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-lg font-bold text-slate-900">Most-taught skills</h2>
-            <p className="text-sm text-slate-600">Top skills offered by students on campus</p>
+    <div className="space-y-14">
+      <section className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
+        <div className="flex flex-col justify-between gap-10 rounded-[2rem] bg-brand p-7 text-white sm:p-10">
+          <h1 className="max-w-xl text-4xl font-extrabold leading-none tracking-tighter text-balance sm:text-6xl">
+            {stats.my_matches === 0
+              ? "No matches yet. More skills, more chances."
+              : `${stats.my_matches} ${stats.my_matches === 1 ? "student fits" : "students fit"} your skills`}
+          </h1>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href={stats.my_matches === 0 ? "/dashboard/profile" : "/dashboard/matches"}
+              className="btn bg-accent px-6 py-3 text-base text-slate-900 hover:bg-white"
+            >
+              {stats.my_matches === 0 ? "Edit my skills" : "See my matches"}
+              <IconArrowRight className="h-5 w-5" />
+            </Link>
           </div>
-          <Link href="/dashboard/profile" className="text-sm font-semibold text-brand underline underline-offset-4">
-            Add yours
-          </Link>
         </div>
-
-        {stats.top_skills.length === 0 ? (
-          <p className="rounded-lg border-2 border-dashed border-slate-300 p-6 text-center text-sm text-slate-600">
-            No skills have been offered yet. Add skills you teach in your profile!
-          </p>
-        ) : (
-          <ul className="space-y-3.5">
-            {stats.top_skills.map(({ name, count }) => (
-              <li key={name} className="space-y-1.5">
-                <div className="flex items-center justify-between gap-3 text-sm font-semibold">
-                  <span className="truncate text-slate-900">{name}</span>
-                  <span className="shrink-0 tabular-nums text-slate-700">
-                    {count} {count === 1 ? "teacher" : "teachers"}
-                  </span>
-                </div>
-                <div className="h-4 w-full overflow-hidden rounded-md bg-slate-100">
-                  <div
-                    className="h-full rounded-md bg-brand"
-                    style={{ width: `${(count / maxSkillCount) * 100}%` }}
-                  />
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
+        <Link
+          href="/dashboard/swaps"
+          className="flex flex-col justify-center divide-y divide-slate-200 rounded-[2rem] border border-slate-200 bg-white px-7 py-3 transition-colors hover:border-brand"
+        >
+          {mine.map(({ label, value }) => (
+            <span key={label} className="flex items-baseline justify-between gap-4 py-4">
+              <span className="font-semibold text-slate-600">{label}</span>
+              <span className="font-display text-4xl font-bold tabular-nums">{value}</span>
+            </span>
+          ))}
+        </Link>
       </section>
+
+      <div className="grid gap-12 lg:grid-cols-2">
+        <section>
+          <h2 className="text-3xl font-bold tracking-tight">Teachers wanted</h2>
+          <p className="mt-1 text-slate-600">Skills with more learners than teachers right now.</p>
+          <SkillRows
+            empty="Every skill people want has enough teachers."
+            rows={stats.skill_demand.map((s) => ({
+              name: s.name,
+              detail: `${s.wanted} want it, ${s.taught} ${s.taught === 1 ? "teaches" : "teach"} it`,
+              share: s.wanted,
+            }))}
+            barClass="bg-accent"
+          />
+          <Link href="/dashboard/profile" className="mt-5 inline-block font-semibold underline underline-offset-4">
+            I can teach one of these
+          </Link>
+        </section>
+        <section>
+          <h2 className="text-3xl font-bold tracking-tight">Most taught</h2>
+          <p className="mt-1 text-slate-600">
+            {stats.members} {stats.members === 1 ? "member" : "members"}, {stats.skills_offered}{" "}
+            {stats.skills_offered === 1 ? "skill" : "skills"} on offer.
+          </p>
+          <SkillRows
+            empty="Nobody has listed a skill to teach yet."
+            rows={stats.top_skills.map((s) => ({
+              name: s.name,
+              detail: `${s.count} ${s.count === 1 ? "teacher" : "teachers"}`,
+              share: s.count,
+            }))}
+            barClass="bg-brand"
+          />
+        </section>
+      </div>
     </div>
+  );
+}
+
+function SkillRows({
+  rows,
+  empty,
+  barClass,
+}: {
+  rows: { name: string; detail: string; share: number }[];
+  empty: string;
+  barClass: string;
+}) {
+  const max = Math.max(1, ...rows.map((r) => r.share));
+  if (rows.length === 0) {
+    return <p className="mt-6 border-t border-slate-300 pt-5 text-slate-600">{empty}</p>;
+  }
+  return (
+    <ul className="mt-6 space-y-5 border-t border-slate-300 pt-5">
+      {rows.map((row) => (
+        <li key={row.name}>
+          <div className="flex items-baseline justify-between gap-4">
+            <span className="min-w-0 truncate text-lg font-bold">{row.name}</span>
+            <span className="shrink-0 text-sm tabular-nums text-slate-600">{row.detail}</span>
+          </div>
+          <div className={`mt-2 h-2.5 rounded-full ${barClass}`} style={{ width: `${(row.share / max) * 100}%` }} />
+        </li>
+      ))}
+    </ul>
   );
 }

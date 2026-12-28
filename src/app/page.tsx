@@ -1,174 +1,119 @@
 import Link from "next/link";
-import {
-  BrandMark,
-  IconArrowRight,
-  IconCheckCircle,
-  IconShield,
-  IconUsers,
-} from "@/components/icons";
+import { CampusForm } from "@/components/campus-form";
+import { BrandMark, IconArrowRight } from "@/components/icons";
 import { Navbar } from "@/components/navbar";
+import { SwapArt } from "@/components/swap-art";
 import { site } from "@/lib/site";
 
 const steps = [
   {
-    number: "1",
     title: "List your skills",
-    text: "Pick the skills you can teach and the skills you want to learn from the campus skill list.",
+    text: "Choose what you can teach and what you want to learn.",
   },
   {
-    number: "2",
-    title: "Find your matches",
-    text: "See real students who teach what you want or want what you teach. Two-way matches appear first.",
+    title: "See who fits",
+    text: "Every match has a score and the reason behind it. Two-way matches come first.",
   },
   {
-    number: "3",
-    title: "Request a swap",
-    text: "Send a short message and your contact detail. Contact info stays private until accepted.",
+    title: "Ask for a swap",
+    text: "Send a short message. Your contact details stay hidden until the other student accepts.",
   },
   {
-    number: "4",
-    title: "Complete and endorse",
-    text: "Once you swap, mark it complete and endorse the skill your partner taught you.",
+    title: "Meet, learn, endorse",
+    text: "Mark the swap complete and endorse the skill your partner taught you.",
   },
 ];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="min-h-screen">
       <Navbar siteName={site.name} />
 
-      <main className="flex-1">
-        {/* Hero */}
-        <section className="border-b-2 border-slate-200 bg-white py-16 sm:py-24">
-          <div className="section-container max-w-4xl">
-            <p className="inline-block rounded-full border-2 border-brand-muted bg-brand-soft px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-dark">
-              Campus skill exchange
-            </p>
-            <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-6xl">
+      <main>
+        <section className="section-container grid items-center gap-12 pb-20 pt-10 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:pb-28">
+          <div>
+            <h1 className="text-5xl font-extrabold leading-[0.98] tracking-tighter text-balance sm:text-7xl">
               {site.tagline}
             </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-700 sm:text-xl">
-              {site.description}
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-600">
+              {site.name} pairs you with a student who has the skill you want and wants the skill
+              you have. No fees, just time.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link href="/login?mode=signup" className="btn px-6 py-3 text-base">
-                Create free account
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link href="/login?mode=signup" className="btn px-6 py-3.5 text-base">
+                Create your account
                 <IconArrowRight className="h-5 w-5" />
               </Link>
-              <Link href="/login" className="btn-outline px-6 py-3 text-base">
+              <Link href="/login" className="btn-outline px-6 py-3.5 text-base">
                 Log in
               </Link>
             </div>
           </div>
+          <SwapArt />
         </section>
 
-        {/* Problem */}
-        <section id="problem" className="scroll-mt-20 py-16 sm:py-20">
-          <div className="section-container grid gap-6 md:grid-cols-2">
-            <div className="card border-slate-300 bg-white p-6 sm:p-8">
-              <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-amber-50 text-amber-800 border border-amber-300">
-                <IconUsers className="h-5 w-5" />
-              </span>
-              <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-900">
-                The problem on campus
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-700">
-                One student wants to learn React but can&apos;t afford another paid course. In the
-                next classroom, another student already knows React and wants to learn guitar. They
-                never find each other.
-              </p>
-            </div>
-            <div className="card border-brand-muted bg-brand-soft p-6 sm:p-8">
-              <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand text-white">
-                <IconShield className="h-5 w-5" />
-              </span>
-              <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-900">
-                How {site.name} solves it
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-800">
-                List what you teach and what you want to learn. {site.name} automatically finds
-                mutual matches, keeps contact details private until both students agree, and lets
-                you endorse each other once a swap is complete.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* How it works */}
-        <section
-          id="how-it-works"
-          className="scroll-mt-20 border-y-2 border-slate-200 bg-white py-16 sm:py-20"
-        >
+        <section id="why" className="scroll-mt-20 bg-accent py-16 sm:py-24">
           <div className="section-container">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900">How it works</h2>
-            <p className="mt-2 max-w-2xl text-base text-slate-700">
-              Start swapping skills with classmates in four simple steps.
+            <p className="max-w-4xl font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-5xl">
+              The person who can teach you is probably one classroom away. You just don&apos;t know
+              who they are yet.
             </p>
-            <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {steps.map((step) => (
-                <li key={step.number} className="card flex flex-col bg-slate-50">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-sm font-bold text-white">
-                    {step.number}
-                  </span>
-                  <h3 className="mt-4 text-lg font-bold text-slate-900">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">{step.text}</p>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
 
-        {/* Guarantees & CTA */}
-        <section className="py-16 sm:py-20">
-          <div className="section-container">
-            <div className="card border-slate-900 bg-slate-900 p-8 text-white sm:p-12">
-              <h2 className="max-w-2xl text-2xl font-bold tracking-tight sm:text-4xl">
-                Ready to trade skills with fellow students?
+        <section id="how-it-works" className="section-container scroll-mt-20 py-20 sm:py-28">
+          <h2 className="text-4xl font-extrabold tracking-tighter sm:text-5xl">How a swap works</h2>
+          <ol className="mt-10 border-t border-slate-300">
+            {steps.map((step, index) => (
+              <li
+                key={step.title}
+                className="grid gap-x-8 gap-y-1 border-b border-slate-300 py-6 sm:grid-cols-[4rem_1fr_1.2fr] sm:items-baseline"
+              >
+                <span className="font-display text-2xl font-bold text-learn">{index + 1}</span>
+                <h3 className="font-display text-2xl font-bold tracking-tight">{step.title}</h3>
+                <p className="leading-relaxed text-slate-600">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="campus" className="scroll-mt-20 bg-brand py-20 text-white sm:py-28">
+          <div className="section-container grid gap-12 lg:grid-cols-2">
+            <div>
+              <h2 className="text-4xl font-extrabold tracking-tighter text-balance sm:text-5xl">
+                Bring {site.name} to your campus
               </h2>
-              <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-slate-200">
-                <li className="inline-flex items-center gap-2">
-                  <IconCheckCircle className="h-4 w-4 text-emerald-400" />
-                  Contact details shared only after accept
-                </li>
-                <li className="inline-flex items-center gap-2">
-                  <IconCheckCircle className="h-4 w-4 text-emerald-400" />
-                  Two-way matches prioritized first
-                </li>
-                <li className="inline-flex items-center gap-2">
-                  <IconCheckCircle className="h-4 w-4 text-emerald-400" />
-                  Free campus peer learning
-                </li>
-              </ul>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href="/login?mode=signup"
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-base font-bold text-slate-900 hover:bg-slate-100"
-                >
-                  Sign up and pick skills
-                  <IconArrowRight className="h-5 w-5" />
-                </Link>
-                <Link
-                  href="/login"
-                  className="inline-flex cursor-pointer items-center justify-center rounded-lg border-2 border-slate-600 px-6 py-3 text-base font-semibold text-white hover:bg-slate-800"
-                >
-                  I already have an account
-                </Link>
-              </div>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed text-brand-muted">
+                Students always use {site.name} for free. We plan to offer colleges a yearly
+                subscription, and we&apos;re looking for pilot campuses to shape it.
+              </p>
+              <dl className="mt-10 max-w-lg space-y-6">
+                <div>
+                  <dt className="font-display text-xl font-bold">A private campus network</dt>
+                  <dd className="mt-1 text-brand-muted">Swaps and posts kept to your own students.</dd>
+                </div>
+                <div>
+                  <dt className="font-display text-xl font-bold">Skill demand reports</dt>
+                  <dd className="mt-1 text-brand-muted">
+                    What students want to learn but can&apos;t find a teacher for, so you know which
+                    workshops to run.
+                  </dd>
+                </div>
+              </dl>
             </div>
+            <CampusForm />
           </div>
         </section>
       </main>
 
-      <footer className="border-t-2 border-slate-200 bg-white py-6">
-        <div className="section-container flex flex-wrap items-center justify-between gap-4 text-sm text-slate-700">
-          <div className="flex items-center gap-2 font-bold text-slate-900">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-brand text-white">
-              <BrandMark className="h-4 w-4" />
-            </span>
-            <span>{site.name}</span>
-          </div>
-          <p className="font-medium text-slate-600">Social Networking + Skill Development</p>
-        </div>
+      <footer className="section-container flex flex-wrap items-center justify-between gap-4 py-8">
+        <span className="inline-flex items-center gap-2 font-display text-lg font-bold">
+          <BrandMark className="h-5 w-5 text-brand" />
+          {site.name}
+        </span>
+        <Link href="/login?mode=signup" className="text-sm font-semibold underline underline-offset-4">
+          Create your account
+        </Link>
       </footer>
     </div>
   );

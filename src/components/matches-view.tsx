@@ -141,7 +141,7 @@ export function MatchesView() {
   if (loading) {
     return (
       <div className="space-y-5" role="status" aria-label="Loading matches">
-        <div className="h-9 w-48 animate-pulse rounded-lg bg-slate-200" />
+        <div className="h-9 w-48 animate-pulse rounded-xl bg-slate-200" />
         <div className="grid gap-4 md:grid-cols-2">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="card h-52 animate-pulse bg-slate-100" />
@@ -168,9 +168,9 @@ export function MatchesView() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">Matches</h1>
+          <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">Matches</h1>
           <p className="mt-1 text-sm text-slate-600">
-            Real students who teach what you want or want what you teach. Two-way matches come first.
+            Scored by how well your skills fit together. Two-way matches come first.
           </p>
         </div>
         <Link href="/dashboard/profile" className="btn-outline self-start sm:self-auto">
@@ -181,7 +181,7 @@ export function MatchesView() {
       {sentNotice && (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border-2 border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900"
         >
           <span className="inline-flex items-center gap-2">
             <IconCheckCircle className="h-4 w-4 shrink-0" />
@@ -248,80 +248,65 @@ export function MatchesView() {
           </button>
         </div>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <ul className="space-y-4">
           {filtered.map((match) => (
-            <article
+            <li
               key={match.user_id}
-              className={`card flex flex-col justify-between gap-4 ${
-                match.is_mutual ? "border-brand bg-white" : ""
-              }`}
+              className="grid gap-5 rounded-3xl border border-slate-200 bg-white p-5 sm:grid-cols-[7.5rem_1fr_auto] sm:items-center sm:p-6"
             >
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <h2 className="break-words text-lg font-bold text-slate-900">
-                      {match.full_name}
-                    </h2>
-                    {match.department && (
-                      <p className="text-sm font-medium text-slate-600">{match.department}</p>
-                    )}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {match.is_mutual && (
-                      <span className="rounded-full border border-brand-muted bg-brand-soft px-2.5 py-0.5 text-xs font-bold text-brand-dark">
-                        Two-way match
-                      </span>
-                    )}
-                    {match.endorsement_count > 0 && (
-                      <span className="rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-900">
-                        {match.endorsement_count}{" "}
-                        {match.endorsement_count === 1 ? "endorsement" : "endorsements"}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {match.bio && (
-                  <p className="break-words text-sm leading-relaxed text-slate-700">{match.bio}</p>
-                )}
-
-                {match.they_teach.length > 0 && (
-                  <div className="space-y-1.5">
-                    <p className="text-xs font-bold uppercase tracking-wider text-emerald-900">
-                      Teaches (you want)
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {match.they_teach.map((s) => (
-                        <SkillChip key={s.id} name={s.name} variant="teach" />
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {match.they_want.length > 0 && (
-                  <div className="space-y-1.5">
-                    <p className="text-xs font-bold uppercase tracking-wider text-amber-900">
-                      Wants (you teach)
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {match.they_want.map((s) => (
-                        <SkillChip key={s.id} name={s.name} variant="learn" />
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => openRequest(match)}
-                className="btn w-full sm:w-auto sm:self-start"
+              <div
+                className={`flex items-baseline gap-2 rounded-2xl px-4 py-3 sm:block sm:py-6 sm:text-center ${
+                  match.is_mutual ? "bg-accent" : "bg-slate-100"
+                }`}
               >
+                <span className="font-display text-4xl font-extrabold tabular-nums tracking-tight">
+                  {match.score}%
+                </span>
+                <span className="block text-sm font-semibold">
+                  {match.is_mutual ? "two-way" : "one-way"}
+                </span>
+              </div>
+              <div className="min-w-0">
+                <h2 className="break-words text-2xl font-bold tracking-tight">{match.full_name}</h2>
+                <p className="text-sm text-slate-600">
+                  {[
+                    match.department,
+                    match.endorsement_count > 0 &&
+                      `${match.endorsement_count} ${match.endorsement_count === 1 ? "endorsement" : "endorsements"}`,
+                  ]
+                    .filter(Boolean)
+                    .join(", ")}
+                </p>
+                {match.bio && <p className="mt-2 break-words text-slate-700">{match.bio}</p>}
+                <dl className="mt-4 space-y-2">
+                  {match.they_teach.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <dt className="text-sm font-semibold text-slate-600">They teach you</dt>
+                      {match.they_teach.map((s) => (
+                        <dd key={s.id}>
+                          <SkillChip name={s.name} variant="learn" />
+                        </dd>
+                      ))}
+                    </div>
+                  )}
+                  {match.they_want.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <dt className="text-sm font-semibold text-slate-600">You teach them</dt>
+                      {match.they_want.map((s) => (
+                        <dd key={s.id}>
+                          <SkillChip name={s.name} variant="teach" />
+                        </dd>
+                      ))}
+                    </div>
+                  )}
+                </dl>
+              </div>
+              <button type="button" onClick={() => openRequest(match)} className="btn">
                 Request swap
               </button>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
 
       {/* Request swap modal */}
@@ -338,7 +323,7 @@ export function MatchesView() {
               if (!sending) setTarget(null);
             }}
           />
-          <div className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border-2 border-slate-200 bg-white p-6">
+          <div className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-slate-200 bg-white p-6">
             <div className="mb-5 flex items-start justify-between gap-3">
               <div>
                 <h2 className="text-xl font-bold text-slate-900">
@@ -353,7 +338,7 @@ export function MatchesView() {
                 disabled={sending}
                 onClick={() => setTarget(null)}
                 aria-label="Close modal"
-                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100"
               >
                 <IconClose className="h-5 w-5" />
               </button>
@@ -444,7 +429,7 @@ export function MatchesView() {
               {sendError && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-lg border-2 border-red-300 bg-red-50 px-3 py-2 text-sm font-medium text-red-900"
+                  className="flex items-start gap-2 rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-sm font-medium text-red-900"
                 >
                   <IconAlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{sendError}</span>

@@ -21,6 +21,8 @@ export type Match = {
   they_want: SkillRef[];
   is_mutual: boolean;
   endorsement_count: number;
+  /** 0-100, see src/lib/match-score.ts */
+  score: number;
 };
 
 export type Swap = {
@@ -44,6 +46,20 @@ export type Stats = {
   my_completed_swaps: number;
   my_endorsements: number;
   top_skills: { name: string; count: number }[];
+  skill_demand: { name: string; wanted: number; taught: number }[];
+};
+
+export type PostKind = "teach" | "learn" | "update";
+export type Post = {
+  id: string;
+  kind: PostKind;
+  body: string;
+  skill: SkillRef | null;
+  author: { id: string; full_name: string; department: string };
+  likes: number;
+  liked_by_me: boolean;
+  mine: boolean;
+  created_at: string;
 };
 
 export class ApiError extends Error {
@@ -154,4 +170,34 @@ export function getErrorMessage(err: unknown): string {
   if (err instanceof ApiError) return err.message;
   if (err instanceof Error && err.message) return err.message;
   return "Something went wrong. Please try again.";
+}
+
+export function getPosts() {
+  return request<Post[]>("/api/posts");
+}
+
+export function createPost(payload: { kind: PostKind; body: string; skill_id: number | null }) {
+  return request<Post>("/api/posts", { method: "POST", body: JSON.stringify(payload) });
+}
+
+export function deletePost(id: string) {
+  return request<{ ok: true }>(`/api/posts/${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
+export function setPostLike(id: string, liked: boolean) {
+  return request<{ ok: true }>(`/api/posts/${encodeURIComponent(id)}/like`, {
+    method: liked ? "PUT" : "DELETE",
+  });
+}
+
+export function requestCampusPilot(payload: {
+  college: string;
+  contact_name: string;
+  email: string;
+  students: number | null;
+}) {
+  return request<{ ok: true }>("/api/campus-leads", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
 }

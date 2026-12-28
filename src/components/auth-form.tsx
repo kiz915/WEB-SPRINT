@@ -48,7 +48,7 @@ function getPasswordChecks(password: string): PasswordRule[] {
 function getStrengthMeta(score: number) {
   if (score <= 1) return { label: "Weak", color: "bg-red-600", text: "text-red-800", bars: 1 };
   if (score === 2) return { label: "Fair", color: "bg-amber-500", text: "text-amber-800", bars: 2 };
-  if (score <= 4) return { label: "Good", color: "bg-blue-600", text: "text-blue-800", bars: 3 };
+  if (score <= 4) return { label: "Good", color: "bg-brand", text: "text-brand", bars: 3 };
   return { label: "Strong", color: "bg-emerald-600", text: "text-emerald-800", bars: 4 };
 }
 
@@ -149,7 +149,7 @@ export function AuthForm({ initialMode }: { initialMode: "login" | "signup" }) {
       <div
         role="tablist"
         aria-label="Account mode"
-        className="mb-6 grid grid-cols-2 rounded-lg border-2 border-slate-200 bg-slate-100 p-1"
+        className="mb-6 grid grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-1"
       >
         <button
           type="button"
@@ -246,7 +246,7 @@ export function AuthForm({ initialMode }: { initialMode: "login" | "signup" }) {
           </div>
 
           {signup && (
-            <div id="password-requirements" className="space-y-2.5 rounded-lg border border-slate-200 bg-slate-50 p-3">
+            <div id="password-requirements" className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3">
               <div className="flex items-center justify-between text-xs font-bold">
                 <span className="text-slate-700">Password strength</span>
                 <span className={password.length === 0 ? "text-slate-500" : strength.text}>
@@ -329,7 +329,7 @@ export function AuthForm({ initialMode }: { initialMode: "login" | "signup" }) {
         {feedback && (
           <div
             role={feedback.type === "error" ? "alert" : "status"}
-            className={`flex items-start gap-2.5 rounded-lg border-2 px-3.5 py-2.5 text-sm font-medium ${
+            className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm font-medium ${
               feedback.type === "error"
                 ? "border-red-300 bg-red-50 text-red-900"
                 : "border-emerald-300 bg-emerald-50 text-emerald-900"

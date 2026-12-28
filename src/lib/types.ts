@@ -58,6 +58,8 @@ export type Match = {
   they_want: SkillRef[];
   is_mutual: boolean;
   endorsement_count: number;
+  /** 0-100, see src/lib/match-score.ts */
+  score: number;
 };
 export type Swap = {
   id: string;
@@ -81,6 +83,7 @@ export type Stats = {
   my_completed_swaps: number;
   my_endorsements: number;
   top_skills: { name: string; count: number }[];
+  skill_demand: { name: string; wanted: number; taught: number }[];
 };
 
 const skillId = z.int().positive().max(2147483647);
@@ -116,4 +119,32 @@ export const respondSwapSchema = z.discriminatedUnion("status", [
 export const endorsementSchema = z.object({
   swap_id: z.guid(),
   comment: z.string().trim().min(1, "Write a short comment").max(300),
+});
+
+export type PostKind = "teach" | "learn" | "update";
+export type Post = {
+  id: string;
+  kind: PostKind;
+  body: string;
+  skill: SkillRef | null;
+  author: { id: string; full_name: string; department: string };
+  likes: number;
+  liked_by_me: boolean;
+  mine: boolean;
+  created_at: string;
+};
+
+export const createPostSchema = z.object({
+  kind: z.enum(["teach", "learn", "update"]),
+  body: z.string().trim().min(1, "Write something first").max(500),
+  skill_id: skillId.nullable(),
+}).refine((p) => p.kind === "update" || p.skill_id !== null, {
+  message: "Choose a skill for this post",
+});
+
+export const campusLeadSchema = z.object({
+  college: z.string().trim().min(2, "Enter your college name").max(120),
+  contact_name: z.string().trim().min(1, "Enter your name").max(80),
+  email: z.email("Enter a valid email").max(160),
+  students: z.int().min(1).max(1000000).nullable(),
 });

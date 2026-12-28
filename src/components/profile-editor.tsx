@@ -160,7 +160,7 @@ export function ProfileEditor() {
   if (loading) {
     return (
       <div className="space-y-5" role="status" aria-label="Loading profile">
-        <div className="h-9 w-48 animate-pulse rounded-lg bg-slate-200" />
+        <div className="h-9 w-48 animate-pulse rounded-xl bg-slate-200" />
         <div className="card h-56 animate-pulse bg-slate-100" />
         <div className="card h-64 animate-pulse bg-slate-100" />
       </div>
@@ -184,7 +184,7 @@ export function ProfileEditor() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">My Profile</h1>
+          <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">My Profile</h1>
           <p className="mt-1 text-sm text-slate-600">
             Choose the skills you teach and want to learn so classmates can match with you.
           </p>
@@ -297,17 +297,17 @@ export function ProfileEditor() {
           </div>
 
           {skills.length === 0 ? (
-            <p className="rounded-lg border-2 border-dashed border-slate-300 p-6 text-center text-sm text-slate-600">
+            <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-600">
               No skills are available yet. Ask the database teammate to seed the skills table.
             </p>
           ) : groupedSkills.length === 0 ? (
-            <p className="rounded-lg border-2 border-dashed border-slate-300 p-6 text-center text-sm text-slate-600">
+            <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-600">
               No skills match &ldquo;{skillSearch}&rdquo;.
             </p>
           ) : (
             <div className="grid gap-6 lg:grid-cols-2">
               {/* Teach column */}
-              <div className="space-y-4 rounded-xl border-2 border-emerald-200 bg-emerald-50/40 p-4">
+              <div className="space-y-4 rounded-xl border border-emerald-200 bg-emerald-50/40 p-4">
                 <h3 className="text-base font-bold text-emerald-900">Skills I teach</h3>
                 {groupedSkills.map(([category, list]) => (
                   <div key={`teach-${category}`} className="space-y-2">
@@ -326,7 +326,7 @@ export function ProfileEditor() {
                             aria-pressed={active}
                             onClick={() => toggleTeach(skill.id)}
                             title={blocked ? "Already in your Learn list" : undefined}
-                            className={`cursor-pointer rounded-lg border-2 px-3 py-1.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+                            className={`cursor-pointer rounded-xl border px-3 py-1.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
                               active
                                 ? "border-emerald-700 bg-emerald-700 text-white"
                                 : "border-slate-300 bg-white text-slate-800 hover:border-emerald-600"
@@ -343,7 +343,7 @@ export function ProfileEditor() {
               </div>
 
               {/* Learn column */}
-              <div className="space-y-4 rounded-xl border-2 border-amber-200 bg-amber-50/40 p-4">
+              <div className="space-y-4 rounded-xl border border-amber-200 bg-amber-50/40 p-4">
                 <h3 className="text-base font-bold text-amber-900">Skills I want to learn</h3>
                 {groupedSkills.map(([category, list]) => (
                   <div key={`learn-${category}`} className="space-y-2">
@@ -362,7 +362,7 @@ export function ProfileEditor() {
                             aria-pressed={active}
                             onClick={() => toggleLearn(skill.id)}
                             title={blocked ? "Already in your Teach list" : undefined}
-                            className={`cursor-pointer rounded-lg border-2 px-3 py-1.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+                            className={`cursor-pointer rounded-xl border px-3 py-1.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
                               active
                                 ? "border-amber-700 bg-amber-700 text-white"
                                 : "border-slate-300 bg-white text-slate-800 hover:border-amber-600"
@@ -384,7 +384,7 @@ export function ProfileEditor() {
         {saveError && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-lg border-2 border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-900"
+            className="flex items-start gap-2.5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-900"
           >
             <IconAlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{saveError}</span>
@@ -394,7 +394,7 @@ export function ProfileEditor() {
         {saved && (
           <div
             role="status"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border-2 border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900"
           >
             <span className="inline-flex items-center gap-2">
               <IconCheckCircle className="h-4 w-4 shrink-0" />

@@ -197,7 +197,7 @@ export function SwapsView() {
   if (loading) {
     return (
       <div className="space-y-5" role="status" aria-label="Loading swaps">
-        <div className="h-9 w-40 animate-pulse rounded-lg bg-slate-200" />
+        <div className="h-9 w-40 animate-pulse rounded-xl bg-slate-200" />
         <div className="space-y-3">
           {[1, 2, 3].map((i) => (
             <div key={i} className="card h-40 animate-pulse bg-slate-100" />
@@ -224,7 +224,7 @@ export function SwapsView() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">Swaps</h1>
+          <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">Swaps</h1>
           <p className="mt-1 text-sm text-slate-600">
             Manage incoming and outgoing requests. Contact details unlock once accepted.
           </p>
@@ -237,7 +237,7 @@ export function SwapsView() {
       {notice && (
         <div
           role={notice.type === "error" ? "alert" : "status"}
-          className={`flex items-start justify-between gap-3 rounded-lg border-2 px-4 py-3 text-sm font-semibold ${
+          className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-semibold ${
             notice.type === "error"
               ? "border-red-300 bg-red-50 text-red-900"
               : "border-emerald-300 bg-emerald-50 text-emerald-900"
@@ -266,7 +266,7 @@ export function SwapsView() {
       <div
         role="tablist"
         aria-label="Swap direction"
-        className="inline-flex rounded-lg border-2 border-slate-200 bg-slate-100 p-1"
+        className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1"
       >
         <button
           type="button"
@@ -351,14 +351,14 @@ export function SwapsView() {
                 </div>
 
                 {swap.message && (
-                  <p className="break-words rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+                  <p className="break-words rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
                     {swap.message}
                   </p>
                 )}
 
                 {/* Unlocked contact detail (only after accepted/completed) */}
                 {swap.other_contact ? (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border-2 border-emerald-300 bg-emerald-50 px-4 py-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3">
                     <div className="min-w-0">
                       <p className="text-xs font-bold uppercase tracking-wider text-emerald-900">
                         {swap.other.full_name}&apos;s contact
@@ -463,7 +463,7 @@ export function SwapsView() {
               if (!busyId) setAcceptTarget(null);
             }}
           />
-          <div className="relative w-full max-w-md rounded-xl border-2 border-slate-200 bg-white p-6">
+          <div className="relative w-full max-w-md rounded-xl border border-slate-200 bg-white p-6">
             <h2 className="text-xl font-bold text-slate-900">
               Accept swap with {acceptTarget.other.full_name}
             </h2>
@@ -490,7 +490,7 @@ export function SwapsView() {
               </div>
 
               {acceptError && (
-                <p role="alert" className="rounded-lg border-2 border-red-300 bg-red-50 px-3 py-2 text-sm font-medium text-red-900">
+                <p role="alert" className="rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-sm font-medium text-red-900">
                   {acceptError}
                 </p>
               )}
@@ -528,7 +528,7 @@ export function SwapsView() {
               if (!busyId) setEndorseTarget(null);
             }}
           />
-          <div className="relative w-full max-w-md rounded-xl border-2 border-slate-200 bg-white p-6">
+          <div className="relative w-full max-w-md rounded-xl border border-slate-200 bg-white p-6">
             <h2 className="text-xl font-bold text-slate-900">
               Endorse {endorseTarget.other.full_name}
             </h2>
@@ -563,7 +563,7 @@ export function SwapsView() {
               </div>
 
               {endorseError && (
-                <p role="alert" className="rounded-lg border-2 border-red-300 bg-red-50 px-3 py-2 text-sm font-medium text-red-900">
+                <p role="alert" className="rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-sm font-medium text-red-900">
                   {endorseError}
                 </p>
               )}

@@ -11,8 +11,8 @@ export const SWAP_STATUS_META: Record<
   },
   accepted: {
     label: "Accepted",
-    badgeClass: "border-blue-300 bg-blue-50 text-blue-900",
-    dotClass: "bg-blue-700",
+    badgeClass: "border-learn-muted bg-learn-soft text-learn",
+    dotClass: "bg-learn",
   },
   completed: {
     label: "Completed",
@@ -47,12 +47,12 @@ export function SkillChip({
 }) {
   const styles =
     variant === "teach"
-      ? "border-emerald-300 bg-teach-soft text-emerald-900"
+      ? "border-teach-muted bg-teach-soft text-teach"
       : variant === "learn"
-        ? "border-amber-300 bg-learn-soft text-amber-900"
+        ? "border-learn-muted bg-learn-soft text-learn"
         : "border-slate-300 bg-slate-100 text-slate-800";
   return (
-    <span className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-semibold ${styles}`}>
+    <span className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold ${styles}`}>
       {name}
     </span>
   );

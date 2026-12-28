@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 import { BrandMark, IconArrowRight, IconClose, IconMenu } from "./icons";
 
 const navLinks = [
-  { href: "#problem", label: "The problem" },
   { href: "#how-it-works", label: "How it works" },
+  { href: "#campus", label: "For colleges" },
 ];
 
 export function Navbar({ siteName }: { siteName: string }) {
@@ -22,16 +22,14 @@ export function Navbar({ siteName }: { siteName: string }) {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-slate-200 bg-white">
+    <header className="sticky top-0 z-40 bg-slate-50">
       <div className="section-container flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex shrink-0 items-center gap-2.5 font-bold tracking-tight text-slate-900"
+          className="inline-flex shrink-0 items-center gap-2 font-display font-bold tracking-tight text-slate-900"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-white">
-            <BrandMark className="h-5 w-5" />
-          </span>
-          <span className="text-lg">{siteName}</span>
+          <BrandMark className="h-6 w-6 text-brand" />
+          <span className="text-xl">{siteName}</span>
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
@@ -39,7 +37,7 @@ export function Navbar({ siteName }: { siteName: string }) {
             <a
               key={link.href}
               href={link.href}
-              className="rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+              className="rounded-full px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900"
             >
               {link.label}
             </a>
@@ -52,7 +50,6 @@ export function Navbar({ siteName }: { siteName: string }) {
           </Link>
           <Link href="/login?mode=signup" className="btn">
             Sign up
-            <IconArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
@@ -62,21 +59,21 @@ export function Navbar({ siteName }: { siteName: string }) {
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-menu"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border-2 border-slate-300 bg-white text-slate-800 hover:bg-slate-100 md:hidden"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 md:hidden"
         >
           {menuOpen ? <IconClose className="h-5 w-5" /> : <IconMenu className="h-5 w-5" />}
         </button>
       </div>
 
       {menuOpen && (
-        <div id="mobile-nav-menu" className="border-t-2 border-slate-200 bg-white px-4 py-4 md:hidden">
+        <div id="mobile-nav-menu" className="border-t border-slate-200 bg-slate-50 px-4 py-4 md:hidden">
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100"
+                className="rounded-full px-3 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100"
               >
                 {link.label}
               </a>
