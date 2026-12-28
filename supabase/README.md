@@ -5,7 +5,8 @@ Supabase (PostgreSQL) schema for project `xmitilezyrfneftwcyzb`.
 ## Migrations
 1. `migrations/20261227142640_init.sql` — starter `profiles`, `items`, `handle_new_user()`, `ping()`.
 2. `migrations/20261228084650_skillswap.sql` — SkillSwap L1 + L2 tables, RLS, grants, indexes, and RPC functions. Keeps `public.items` intact until the starter Items pages are removed.
-3. `seed.sql` — 25 real skills across 5 categories (no fake students).
+3. `migrations/20261228090525_get_swap_contacts.sql` — batched `get_swap_contacts(uuid[])` RPC so contact columns don't need direct `SELECT` access.
+4. `seed.sql` — 25 real skills across 5 categories (no fake students).
 
 ## Tables
 - `profiles`: `id`, `full_name`, `role` (always `'user'` on signup), `department`, `bio`, `created_at`
