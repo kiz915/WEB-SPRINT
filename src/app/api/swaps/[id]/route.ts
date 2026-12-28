@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { dbFail, fail, readBody } from "@/lib/api";
 import { getSession } from "@/lib/supabase/server";
-import { SWAP_SELECT, toSwap, type SwapRow } from "@/lib/swaps";
+import { SWAP_SELECT, toSwapsWithContacts, type SwapRow } from "@/lib/swaps";
 import { respondSwapSchema } from "@/lib/types";
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -34,5 +34,6 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 
   const after = await load();
   if (after.error) return dbFail(after.error);
-  return NextResponse.json(toSwap(after.data as unknown as SwapRow, userId));
+  const swaps = await toSwapsWithContacts(supabase, [after.data as unknown as SwapRow], userId);
+  return swaps.error ? dbFail(swaps.error) : NextResponse.json(swaps.data[0]);
 }

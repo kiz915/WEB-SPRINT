@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { dbFail, fail, readBody } from "@/lib/api";
 import { getSession } from "@/lib/supabase/server";
-import { SWAP_SELECT, toSwap, type SwapRow } from "@/lib/swaps";
+import { SWAP_SELECT, toSwap, toSwapsWithContacts, type SwapRow } from "@/lib/swaps";
 import { createSwapSchema } from "@/lib/types";
 
 export async function GET() {
@@ -13,7 +13,8 @@ export async function GET() {
     .select(SWAP_SELECT)
     .order("created_at", { ascending: false });
   if (error) return dbFail(error);
-  return NextResponse.json((data as unknown as SwapRow[]).map((row) => toSwap(row, userId)));
+  const swaps = await toSwapsWithContacts(supabase, data as unknown as SwapRow[], userId);
+  return swaps.error ? dbFail(swaps.error) : NextResponse.json(swaps.data);
 }
 
 export async function POST(request: Request) {
