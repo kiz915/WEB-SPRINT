@@ -224,7 +224,7 @@ export function SwapsView() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">Swaps</h1>
+          <h1 className="text-6xl font-extrabold tracking-tighter text-slate-900">Swaps</h1>
           <p className="mt-1 text-sm text-slate-600">
             Manage incoming and outgoing requests. Contact details unlock once accepted.
           </p>

@@ -184,7 +184,7 @@ export function ProfileEditor() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">My Profile</h1>
+          <h1 className="text-6xl font-extrabold tracking-tighter text-slate-900">My Profile</h1>
           <p className="mt-1 text-sm text-slate-600">
             Choose the skills you teach and want to learn so classmates can match with you.
           </p>
@@ -328,7 +328,7 @@ export function ProfileEditor() {
                             title={blocked ? "Already in your Learn list" : undefined}
                             className={`cursor-pointer rounded-xl border px-3 py-1.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
                               active
-                                ? "border-teach bg-teach text-white"
+                                ? "border-accent bg-accent text-slate-900"
                                 : "border-slate-300 bg-white text-slate-800 hover:border-teach"
                             }`}
                           >

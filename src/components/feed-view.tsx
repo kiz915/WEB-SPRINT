@@ -115,7 +115,7 @@ export function FeedView() {
   return (
     <div className="grid gap-10 lg:grid-cols-[22rem_1fr] lg:items-start">
       <div className="lg:sticky lg:top-28">
-        <h1 className="text-4xl font-extrabold tracking-tight">Feed</h1>
+        <h1 className="text-6xl font-extrabold tracking-tighter">Feed</h1>
         <form onSubmit={submit} className="mt-6 space-y-4">
           <fieldset className="flex flex-wrap gap-2">
             <legend className="sr-only">Post type</legend>

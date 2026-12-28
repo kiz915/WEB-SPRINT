@@ -28,10 +28,10 @@ export function DashboardShell({
 
   return (
     <div className="min-h-screen pb-24 md:pb-0">
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-slate-50">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
+      <header className="sticky top-0 z-30 bg-slate-900 text-white">
+        <div className="mx-auto flex h-16 max-w-[90rem] items-center gap-10 px-4 sm:px-8 lg:px-14">
           <Link href="/dashboard" className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight">
-            <BrandMark className="h-6 w-6 text-brand" />
+            <BrandMark className="h-6 w-6" />
             {siteName}
           </Link>
           <nav aria-label="Main" className="hidden flex-1 gap-1 md:flex">
@@ -40,8 +40,8 @@ export function DashboardShell({
                 key={href}
                 href={href}
                 aria-current={isActive(href) ? "page" : undefined}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                  isActive(href) ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-200"
+                className={`px-4 py-2 text-base font-semibold transition-colors ${
+                  isActive(href) ? "bg-accent text-slate-900" : "text-slate-300 hover:text-white"
                 }`}
               >
                 {label}
@@ -55,7 +55,7 @@ export function DashboardShell({
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">{children}</main>
+      <main className="mx-auto w-full max-w-[90rem] px-4 py-8 sm:px-8 sm:py-12 lg:px-14">{children}</main>
 
       <nav
         aria-label="Main"

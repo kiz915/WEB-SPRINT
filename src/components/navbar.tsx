@@ -28,7 +28,7 @@ export function Navbar({ siteName }: { siteName: string }) {
           href="/"
           className="inline-flex shrink-0 items-center gap-2 font-display font-bold tracking-tight text-slate-900"
         >
-          <BrandMark className="h-6 w-6 text-brand" />
+          <BrandMark className="h-6 w-6" />
           <span className="text-xl">{siteName}</span>
         </Link>
 

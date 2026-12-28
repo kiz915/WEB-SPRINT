@@ -1,36 +1,49 @@
 @import "tailwindcss";
 
-/* SkillSwap: deep green ink on warm paper, one pink accent. */
+/* SkillSwap poster system: yellow = you teach, blue = you learn, ink = everything else. */
 @theme {
-  --color-brand: #14532d;
-  --color-brand-dark: #0c3a1f;
-  --color-brand-soft: #e6f0e4;
-  --color-brand-muted: #bcd8bd;
-  --color-accent: #ff8fc0;
-  --color-accent-soft: #ffe6f0;
-  --color-teach: #14532d;
-  --color-teach-soft: #e6f0e4;
-  --color-teach-muted: #bcd8bd;
-  --color-learn: #9d174d;
-  --color-learn-soft: #ffe6f0;
-  --color-learn-muted: #ffc2dc;
+  --color-brand: #2436f5;
+  --color-brand-dark: #1626c4;
+  --color-brand-soft: #e6e9ff;
+  --color-brand-muted: #bcc4ff;
+  --color-accent: #ffc91f;
+  --color-accent-soft: #fff1ba;
+  --color-teach: #11131a;
+  --color-teach-soft: #fff1ba;
+  --color-teach-muted: #ffc91f;
+  --color-learn: #2436f5;
+  --color-learn-soft: #e6e9ff;
+  --color-learn-muted: #bcc4ff;
 
-  /* Warm neutrals replace Tailwind's cool slate everywhere. */
-  --color-slate-50: #faf6ee;
-  --color-slate-100: #f3ecdf;
-  --color-slate-200: #e5dccb;
-  --color-slate-300: #cfc4ae;
-  --color-slate-400: #9c927e;
-  --color-slate-500: #6e6656;
-  --color-slate-600: #575042;
-  --color-slate-700: #423c31;
-  --color-slate-800: #2b2820;
-  --color-slate-900: #1a1914;
+  --color-slate-50: #ffffff;
+  --color-slate-100: #f1f2f5;
+  --color-slate-200: #dcdfe6;
+  --color-slate-300: #b9beca;
+  --color-slate-400: #868c9b;
+  --color-slate-500: #636979;
+  --color-slate-600: #4a4f5e;
+  --color-slate-700: #333745;
+  --color-slate-800: #20232e;
+  --color-slate-900: #11131a;
+
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 4px;
+
+  --animate-word: word 520ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+
+  @keyframes word {
+    from {
+      transform: translateY(105%);
+    }
+  }
 }
 
 @theme inline {
-  --font-display: var(--font-bricolage), var(--font-geist-sans), sans-serif;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-archivo), sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -41,12 +54,13 @@
   }
 
   body {
-    @apply overflow-x-clip bg-slate-50 font-sans text-slate-900 selection:bg-brand-muted selection:text-brand-dark;
+    @apply overflow-x-clip bg-slate-50 font-sans text-slate-900 selection:bg-accent selection:text-slate-900;
   }
 
   h1,
   h2 {
     @apply font-display;
+    font-stretch: 112%;
   }
 
   :focus-visible {
@@ -56,19 +70,19 @@
 
 @layer components {
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-outline {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-success {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-danger {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-red-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-red-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-sm {
@@ -84,7 +98,7 @@
   }
 
   .section-container {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[90rem] px-4 sm:px-8 lg:px-14;
   }
 }
 

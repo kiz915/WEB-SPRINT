@@ -47,12 +47,12 @@ export function SkillChip({
 }) {
   const styles =
     variant === "teach"
-      ? "border-teach-muted bg-teach-soft text-teach"
+      ? "border-accent bg-accent text-slate-900"
       : variant === "learn"
-        ? "border-learn-muted bg-learn-soft text-learn"
+        ? "border-brand bg-brand text-white"
         : "border-slate-300 bg-slate-100 text-slate-800";
   return (
-    <span className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold ${styles}`}>
+    <span className={`inline-flex items-center rounded-lg border px-3 py-1 text-sm font-semibold ${styles}`}>
       {name}
     </span>
   );

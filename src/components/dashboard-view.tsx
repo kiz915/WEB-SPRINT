@@ -2,7 +2,15 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { getErrorMessage, getStats, type Stats } from "./api-client";
+import {
+  getErrorMessage,
+  getMatches,
+  getMyProfile,
+  getStats,
+  type Match,
+  type MyProfile,
+  type Stats,
+} from "./api-client";
 import {
   IconAlertCircle,
   IconArrowRight,
@@ -10,6 +18,8 @@ import {
 
 export function DashboardView() {
   const [stats, setStats] = useState<Stats | null>(null);
+  const [profile, setProfile] = useState<MyProfile | null>(null);
+  const [matches, setMatches] = useState<Match[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -17,8 +27,10 @@ export function DashboardView() {
     setLoading(true);
     setError("");
     try {
-      const data = await getStats();
+      const [data, me, found] = await Promise.all([getStats(), getMyProfile(), getMatches()]);
       setStats(data);
+      setProfile(me);
+      setMatches(found);
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
@@ -30,8 +42,11 @@ export function DashboardView() {
     let active = true;
     async function init() {
       try {
-        const data = await getStats();
-        if (active) setStats(data);
+        const [data, me, found] = await Promise.all([getStats(), getMyProfile(), getMatches()]);
+        if (!active) return;
+        setStats(data);
+        setProfile(me);
+        setMatches(found);
       } catch (err) {
         if (active) setError(getErrorMessage(err));
       } finally {
@@ -58,7 +73,7 @@ export function DashboardView() {
     );
   }
 
-  if (error || !stats) {
+  if (error || !stats || !profile) {
     return (
       <div role="alert" className="card mx-auto my-6 max-w-lg border-red-300 bg-red-50 p-6 text-center">
         <IconAlertCircle className="mx-auto h-8 w-8 text-red-700" />
@@ -83,40 +98,61 @@ export function DashboardView() {
   ];
 
   return (
-    <div className="space-y-14">
-      <section className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
-        <div className="flex flex-col justify-between gap-10 rounded-[2rem] bg-brand p-7 text-white sm:p-10">
-          <h1 className="max-w-xl text-4xl font-extrabold leading-none tracking-tighter text-balance sm:text-6xl">
-            {stats.my_matches === 0
-              ? "No matches yet. More skills, more chances."
-              : `${stats.my_matches} ${stats.my_matches === 1 ? "student fits" : "students fit"} your skills`}
-          </h1>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href={stats.my_matches === 0 ? "/dashboard/profile" : "/dashboard/matches"}
-              className="btn bg-accent px-6 py-3 text-base text-slate-900 hover:bg-white"
-            >
-              {stats.my_matches === 0 ? "Edit my skills" : "See my matches"}
-              <IconArrowRight className="h-5 w-5" />
-            </Link>
-          </div>
-        </div>
-        <Link
-          href="/dashboard/swaps"
-          className="flex flex-col justify-center divide-y divide-slate-200 rounded-[2rem] border border-slate-200 bg-white px-7 py-3 transition-colors hover:border-brand"
-        >
+    <div className="space-y-16">
+      <section className="grid lg:grid-cols-2">
+        <h1 className="sr-only">Home</h1>
+        <SkillPanel title="You teach" skills={profile.teach} className="bg-accent" />
+        <SkillPanel title="You want to learn" skills={profile.learn} className="bg-brand text-white" />
+        <dl className="grid grid-cols-3 bg-slate-900 text-white lg:col-span-2">
           {mine.map(({ label, value }) => (
-            <span key={label} className="flex items-baseline justify-between gap-4 py-4">
-              <span className="font-semibold text-slate-600">{label}</span>
-              <span className="font-display text-4xl font-bold tabular-nums">{value}</span>
-            </span>
+            <div key={label} className="flex items-baseline justify-between gap-4 px-8 py-6">
+              <dt className="font-semibold text-slate-300">{label}</dt>
+              <dd className="font-display text-4xl font-extrabold tabular-nums">{value}</dd>
+            </div>
           ))}
-        </Link>
+        </dl>
       </section>
 
-      <div className="grid gap-12 lg:grid-cols-2">
+      <section>
+        <div className="flex items-end justify-between gap-6">
+          <h2 className="text-5xl font-extrabold tracking-tighter">Your best matches</h2>
+          <Link href="/dashboard/matches" className="btn">
+            See all {stats.my_matches}
+            <IconArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        {matches.length === 0 ? (
+          <p className="mt-8 border-t-2 border-slate-900 pt-6 text-lg text-slate-600">
+            Nobody fits yet. Adding more skills to your profile gives you more chances.
+          </p>
+        ) : (
+          <ul className="mt-8 border-t-2 border-slate-900">
+            {matches.slice(0, 3).map((m) => (
+              <li key={m.user_id}>
+                <Link
+                  href="/dashboard/matches"
+                  className="grid grid-cols-[8rem_1fr_1.4fr] items-center gap-6 border-b border-slate-300 py-5 transition-colors hover:bg-accent-soft"
+                >
+                  <span className="font-display text-5xl font-extrabold tabular-nums tracking-tighter">{m.score}%</span>
+                  <span className="min-w-0 truncate text-2xl font-bold tracking-tight">{m.full_name}</span>
+                  <span className="text-slate-600">
+                    {[
+                      m.they_teach.length > 0 && `Teaches you ${m.they_teach.map((s) => s.name).join(", ")}.`,
+                      m.they_want.length > 0 && `Wants your ${m.they_want.map((s) => s.name).join(", ")}.`,
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <div className="grid gap-20 lg:grid-cols-2">
         <section>
-          <h2 className="text-3xl font-bold tracking-tight">Teachers wanted</h2>
+          <h2 className="text-4xl font-extrabold tracking-tighter">Teachers wanted</h2>
           <p className="mt-1 text-slate-600">Skills with more learners than teachers right now.</p>
           <SkillRows
             empty="Every skill people want has enough teachers."
@@ -132,7 +168,7 @@ export function DashboardView() {
           </Link>
         </section>
         <section>
-          <h2 className="text-3xl font-bold tracking-tight">Most taught</h2>
+          <h2 className="text-4xl font-extrabold tracking-tighter">Most taught</h2>
           <p className="mt-1 text-slate-600">
             {stats.members} {stats.members === 1 ? "member" : "members"}, {stats.skills_offered}{" "}
             {stats.skills_offered === 1 ? "skill" : "skills"} on offer.
@@ -144,7 +180,7 @@ export function DashboardView() {
               detail: `${s.count} ${s.count === 1 ? "teacher" : "teachers"}`,
               share: s.count,
             }))}
-            barClass="bg-brand"
+            barClass="bg-slate-900"
           />
         </section>
       </div>
@@ -173,9 +209,36 @@ function SkillRows({
             <span className="min-w-0 truncate text-lg font-bold">{row.name}</span>
             <span className="shrink-0 text-sm tabular-nums text-slate-600">{row.detail}</span>
           </div>
-          <div className={`mt-2 h-2.5 rounded-full ${barClass}`} style={{ width: `${(row.share / max) * 100}%` }} />
+          <div className={`mt-2 h-4 ${barClass}`} style={{ width: `${(row.share / max) * 100}%` }} />
         </li>
       ))}
     </ul>
+  );
+}
+
+function SkillPanel({
+  title,
+  skills,
+  className,
+}: {
+  title: string;
+  skills: { id: number; name: string }[];
+  className: string;
+}) {
+  return (
+    <div className={`flex min-h-72 flex-col justify-between gap-8 p-8 ${className}`}>
+      <div className="flex items-baseline justify-between gap-4 text-lg font-semibold">
+        <h2 className="font-sans">{title}</h2>
+        <Link href="/dashboard/profile" className="underline underline-offset-4">
+          Edit
+        </Link>
+      </div>
+      <p className="break-words font-display text-5xl font-extrabold leading-none tracking-tighter xl:text-6xl">
+        {skills.length === 0
+          ? "Nothing yet"
+          : skills.slice(0, 4).map((s) => s.name).join(", ") +
+            (skills.length > 4 ? ` +${skills.length - 4}` : "")}
+      </p>
+    </div>
   );
 }
