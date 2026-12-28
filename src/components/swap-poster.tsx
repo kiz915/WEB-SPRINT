@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 
 const PAIRS = [
   ["guitar", "React"],
-  ["Python", "Spanish"],
-  ["Figma", "chess"],
-  ["Excel", "guitar"],
+  ["Python", "French"],
+  ["Figma", "piano"],
+  ["Canva", "Tamil"],
 ];
 
 /** The headline: two full-width bands whose words trade places. Stops after one round. */
